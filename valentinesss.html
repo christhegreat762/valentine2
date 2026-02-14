@@ -1,0 +1,88 @@
+import { useState } from "react";
+import { motion } from "framer-motion";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+
+export default function ValentinesPage() {
+  const [openLetter, setOpenLetter] = useState(false);
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-pink-100 via-rose-100 to-red-100 flex flex-col items-center justify-center p-6">
+      <motion.h1
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        className="text-4xl md:text-6xl font-bold text-rose-600 text-center mb-6"
+      >
+        Happy Valentine’s Day ❤️
+      </motion.h1>
+
+      <motion.p
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.3 }}
+        className="text-lg md:text-xl text-gray-700 text-center max-w-xl mb-8"
+      >
+        I might not have a lot of money right now, but I wanted to make something
+        special just for you — because you deserve effort, love, and something
+        made from my heart.
+      </motion.p>
+
+      <Card className="rounded-2xl shadow-xl max-w-xl w-full">
+        <CardContent className="p-8 text-center">
+          {!openLetter ? (
+            <>
+              <p className="text-gray-600 mb-6">
+                I made you a little letter. Click below to open it 💌
+              </p>
+              <Button
+                onClick={() => setOpenLetter(true)}
+                className="rounded-2xl text-lg px-6 py-3"
+              >
+                Open My Letter
+              </Button>
+            </>
+          ) : (
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.4 }}
+              className="space-y-4 text-gray-700"
+            >
+              <p>
+                Hey love,
+              </p>
+              <p>
+                I just wanted you to know how much you mean to me. Even when life
+                gets busy or things aren’t perfect, you’re always someone who
+                makes my days better just by being in them.
+              </p>
+              <p>
+                I may not be able to buy big gifts right now, but I hope this
+                shows you that I’ll always try to create something meaningful
+                for you. You make me laugh, you support me, and you make life
+                feel lighter.
+              </p>
+              <p>
+                Thank you for being you. I’m really lucky to have you.
+              </p>
+              <p className="font-semibold text-rose-600">
+                Love always ❤️
+              </p>
+              <p className="italic">— Your boyfriend</p>
+            </motion.div>
+          )}
+        </CardContent>
+      </Card>
+
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.8 }}
+        className="mt-10 text-center text-gray-500"
+      >
+        <p>Made with love 💕</p>
+      </motion.div>
+    </div>
+  );
+}
